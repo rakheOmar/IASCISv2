@@ -1,0 +1,61 @@
+2026-02-08 16:32:40 | INFO | __main__:build_pipeline:32 | Building pipeline...
+2026-02-08 16:33:03 | INFO | __main__:_timed_import:29 |   import KnowledgeGraph: 22952ms
+2026-02-08 16:33:03 | INFO | __main__:_timed_import:29 |   import Gatekeeper: 7ms
+2026-02-08 16:33:03 | INFO | __main__:_timed_import:29 |   import Sandbox: 384ms
+2026-02-08 16:33:11 | INFO | __main__:_timed_import:29 |   import Toolsmith: 7672ms
+2026-02-08 16:33:11 | INFO | __main__:_timed_import:29 |   import Orchestrator: 114ms
+2026-02-08 16:33:11 | INFO | __main__:_timed_import:29 |   import Executor: 5ms
+2026-02-08 16:33:12 | INFO | utils.knowledge_graph:_load_and_build:137 | KnowledgeGraph ready: 3 tools, 3 edges
+2026-02-08 16:33:12 | INFO | agents.gatekeeper:__init__:245 | Gatekeeper initialized (strict=False, stateful=True)
+2026-02-08 16:33:12 | INFO | agents.sandbox:__init__:204 | Sandbox: tools=C:\Users\Omar\Desktop\Code\IASCISv2\workspace\tools, output=C:\Users\Omar\Desktop\Code\IASCISv2\workspace\outputs
+2026-02-08 16:33:13 | INFO | agents.sandbox:start:235 | Container started: ee2f4a01314d
+2026-02-08 16:33:13 | INFO | utils.llm:_load_keys:36 | Loaded 4 GROQ key(s) for groq/llama-3.3-70b-versatile
+2026-02-08 16:33:13 | INFO | agents.toolsmith:__init__:60 | Toolsmith initialized
+2026-02-08 16:33:13 | INFO | agents.orchestrator:__init__:48 | Orchestrator initialized
+2026-02-08 16:33:13 | DEBUG | agents.executor:_load_registry:568 | Registry: 3 tools loaded
+2026-02-08 16:33:13 | INFO | agents.executor:__init__:76 | Executor initialized
+2026-02-08 16:33:13 | INFO | __main__:build_pipeline:71 | Pipeline ready
+2026-02-08 16:33:14 | INFO | agents.sandbox:_install_deps:380 | Installing: beautifulsoup4 requests pydantic pandas numpy
+2026-02-08 16:33:33 | INFO | agents.orchestrator:run:54 | [3529c2cd9041] Processing: from this year's chess top grandmaster players, plot the gender ratio...
+2026-02-08 16:33:46 | INFO | utils.llm:generate:67 | LLM response in 12802ms
+2026-02-08 16:33:46 | INFO | agents.orchestrator:route:103 | [3529c2cd9041] Route: COMPLEX_TASK
+2026-02-08 16:33:47 | INFO | utils.llm:generate:67 | LLM response in 821ms
+2026-02-08 16:33:47 | INFO | agents.orchestrator:decompose:129 | [3529c2cd9041] Decomposed into 3 subtasks
+2026-02-08 16:33:47 | INFO | utils.llm:generate:67 | LLM response in 258ms
+2026-02-08 16:33:47 | INFO | agents.orchestrator:_search_single:336 | st_1 -> SerpSearchTool (score: 0.016, matched: True, llm_confirmed: True)
+2026-02-08 16:33:48 | INFO | utils.llm:generate:67 | LLM response in 267ms
+2026-02-08 16:33:48 | INFO | agents.orchestrator:_search_single:336 | st_3 -> AdvancedGraphTool (score: 0.033, matched: True, llm_confirmed: True)
+2026-02-08 16:33:48 | INFO | agents.orchestrator:search_tools:161 | [3529c2cd9041] Tool search: 2/2 matched
+2026-02-08 16:33:48 | INFO | agents.orchestrator:_log_plan:410 | ============================================================
+2026-02-08 16:33:48 | INFO | agents.orchestrator:_log_plan:411 | EXECUTION PLAN: 3 steps
+2026-02-08 16:33:48 | INFO | agents.orchestrator:_log_plan:412 | ============================================================
+2026-02-08 16:33:48 | INFO | agents.orchestrator:_log_plan:416 |   Step 1: Get this year's top grandmaster chess players...
+2026-02-08 16:33:48 | INFO | agents.orchestrator:_log_plan:417 |     Tool: SerpSearchTool | no deps, uses description
+2026-02-08 16:33:48 | INFO | agents.orchestrator:_log_plan:416 |   Step 2: Extract and count the gender of each player...
+2026-02-08 16:33:48 | INFO | agents.orchestrator:_log_plan:417 |     Tool: (transform) | depends_on=[1], input_from=step_1
+2026-02-08 16:33:48 | INFO | agents.orchestrator:_log_plan:416 |   Step 3: Plot the gender ratio of the top grandmaster playe...
+2026-02-08 16:33:48 | INFO | agents.orchestrator:_log_plan:417 |     Tool: AdvancedGraphTool | depends_on=[2], input_from=step_2
+2026-02-08 16:33:48 | INFO | agents.orchestrator:_log_plan:418 | ============================================================
+2026-02-08 16:33:48 | INFO | agents.executor:execute:92 | Executing plan: from this year's chess top grandmaster players, plot the gender ratio (3 steps)
+2026-02-08 16:33:48 | INFO | agents.executor:_execute_tool:169 | Step 1: Get this year's top grandmaster chess players → SerpSearchTool
+2026-02-08 16:33:48 | DEBUG | agents.executor:_load_registry:568 | Registry: 3 tools loaded
+2026-02-08 16:33:48 | INFO | utils.llm:generate:67 | LLM response in 373ms
+2026-02-08 16:33:48 | DEBUG | agents.executor:_execute_tool:190 | Step 1 args = {'query': 'top grandmaster chess players 2024', 'search_type': 'search', 'num_results': 10, 'location': None, 'language': 'en', 'safe_search': True}
+2026-02-08 16:33:48 | INFO | agents.sandbox:_install_deps:380 | Installing: requests pydantic
+2026-02-08 16:34:09 | INFO | agents.sandbox:execute_with_args:317 | Executing SerpSearchTool with args: ['query', 'search_type', 'num_results', 'location', 'language', 'safe_search']
+2026-02-08 16:34:12 | INFO | agents.executor:_execute_tool:200 | Step 1 profile: time=1453.9ms, mem=0.264MB, grade=critical (round-trip 23706ms)
+2026-02-08 16:34:12 | INFO | agents.executor:_execute_tool:214 | Step 1: Completed
+2026-02-08 16:34:12 | INFO | agents.executor:_execute_transform:134 | Step 2: TRANSFORM — Extract and count the gender of each player
+2026-02-08 16:34:13 | INFO | utils.llm:generate:67 | LLM response in 567ms
+2026-02-08 16:34:13 | INFO | agents.executor:_execute_transform:163 | Step 2: Transform completed
+2026-02-08 16:34:13 | INFO | agents.executor:_execute_tool:169 | Step 3: Plot the gender ratio of the top grandmaster players → AdvancedGraphTool
+2026-02-08 16:34:13 | DEBUG | agents.executor:_load_registry:568 | Registry: 3 tools loaded
+2026-02-08 16:34:13 | INFO | utils.llm:generate:67 | LLM response in 297ms
+2026-02-08 16:34:13 | DEBUG | agents.executor:_execute_tool:190 | Step 3 args = {'chart_type': 'pie', 'data': {'Male': 8, 'Female': 0, 'Unknown': 2}, 'title': 'Gender Ratio of Top Grandmaster Players', 'xlabel': None, 'ylabel': None, 'output_path': None, 'theme': 'default', 'figsize': None, 'colors': None, 'legend_labels': None, 'show_values': True, 'grid': False}
+2026-02-08 16:34:13 | INFO | agents.sandbox:_install_deps:380 | Installing: matplotlib numpy
+2026-02-08 16:34:38 | INFO | agents.sandbox:_pre_install_essentials:399 | Essential packages pre-installed
+2026-02-08 16:34:39 | INFO | agents.sandbox:execute_with_args:317 | Executing AdvancedGraphTool with args: ['chart_type', 'data', 'title', 'xlabel', 'ylabel', 'output_path', 'theme', 'figsize', 'colors', 'legend_labels', 'show_values', 'grid']
+2026-02-08 16:34:43 | INFO | agents.executor:_execute_tool:200 | Step 3 profile: time=402.7ms, mem=0.835MB, grade=slow (round-trip 29762ms)
+2026-02-08 16:34:43 | INFO | agents.executor:_execute_tool:214 | Step 3: Completed
+2026-02-08 16:34:43 | INFO | utils.llm:generate:67 | LLM response in 708ms
+2026-02-08 16:34:43 | INFO | __main__:run_query:109 | [3529c2cd9041] Finished in 70348ms — phase=done

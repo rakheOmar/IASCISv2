@@ -1,0 +1,86 @@
+2026-02-08 16:19:05 | INFO | __main__:build_pipeline:32 | Building pipeline...
+2026-02-08 16:22:29 | INFO | __main__:_timed_import:29 |   import KnowledgeGraph: 204167ms
+2026-02-08 16:22:29 | INFO | __main__:_timed_import:29 |   import Gatekeeper: 37ms
+2026-02-08 16:22:34 | INFO | __main__:_timed_import:29 |   import Sandbox: 4232ms
+2026-02-08 16:23:21 | INFO | __main__:_timed_import:29 |   import Toolsmith: 46927ms
+2026-02-08 16:23:21 | INFO | __main__:_timed_import:29 |   import Orchestrator: 24ms
+2026-02-08 16:23:21 | INFO | __main__:_timed_import:29 |   import Executor: 27ms
+2026-02-08 16:23:21 | INFO | utils.knowledge_graph:_get_model_path:41 | Downloading BAAI/bge-small-en-v1.5 → C:\Users\Omar\Desktop\Code\IASCISv2\models\BAAI_bge-small-en-v1.5
+2026-02-08 16:23:43 | INFO | utils.knowledge_graph:_get_model_path:45 | Model saved to C:\Users\Omar\Desktop\Code\IASCISv2\models\BAAI_bge-small-en-v1.5
+2026-02-08 16:23:45 | INFO | utils.knowledge_graph:_load_and_build:137 | KnowledgeGraph ready: 3 tools, 3 edges
+2026-02-08 16:23:45 | INFO | agents.gatekeeper:__init__:245 | Gatekeeper initialized (strict=False, stateful=True)
+2026-02-08 16:23:45 | INFO | agents.sandbox:__init__:204 | Sandbox: tools=C:\Users\Omar\Desktop\Code\IASCISv2\workspace\tools, output=C:\Users\Omar\Desktop\Code\IASCISv2\workspace\outputs
+2026-02-08 16:23:48 | INFO | agents.sandbox:start:235 | Container started: 5488d49091ef
+2026-02-08 16:23:48 | INFO | utils.llm:_load_keys:36 | Loaded 4 GROQ key(s) for groq/llama-3.3-70b-versatile
+2026-02-08 16:23:48 | INFO | agents.toolsmith:__init__:60 | Toolsmith initialized
+2026-02-08 16:23:48 | INFO | agents.orchestrator:__init__:48 | Orchestrator initialized
+2026-02-08 16:23:48 | DEBUG | agents.executor:_load_registry:568 | Registry: 3 tools loaded
+2026-02-08 16:23:48 | INFO | agents.executor:__init__:76 | Executor initialized
+2026-02-08 16:23:48 | INFO | __main__:build_pipeline:71 | Pipeline ready
+2026-02-08 16:23:49 | INFO | agents.sandbox:_install_deps:380 | Installing: pydantic requests beautifulsoup4 numpy pandas
+2026-02-08 16:24:30 | INFO | agents.sandbox:_pre_install_essentials:399 | Essential packages pre-installed
+2026-02-08 16:24:47 | INFO | agents.orchestrator:run:54 | [ab94f35704bb] Processing: Search for recent AI research papers and summarize the top 3...
+2026-02-08 16:24:48 | INFO | utils.llm:generate:67 | LLM response in 1068ms
+2026-02-08 16:24:48 | INFO | agents.orchestrator:route:103 | [ab94f35704bb] Route: COMPLEX_TASK
+2026-02-08 16:24:49 | INFO | utils.llm:generate:67 | LLM response in 558ms
+2026-02-08 16:24:49 | INFO | agents.orchestrator:decompose:129 | [ab94f35704bb] Decomposed into 3 subtasks
+2026-02-08 16:24:49 | INFO | agents.orchestrator:_search_single:308 | st_1 -> SerpSearchTool (forced by domain:search)
+2026-02-08 16:24:50 | INFO | utils.llm:generate:67 | LLM response in 411ms
+2026-02-08 16:24:50 | INFO | agents.orchestrator:_search_single:333 | st_2 -> WebScraperTool (score: 0.033, matched: False)
+2026-02-08 16:24:50 | INFO | agents.orchestrator:search_tools:161 | [ab94f35704bb] Tool search: 1/2 matched
+2026-02-08 16:24:50 | INFO | agents.orchestrator:forge_missing:188 | Toolsmith creating for st_2: Retrieve the content of the top 3 papers...
+2026-02-08 16:24:50 | INFO | agents.toolsmith:create_tool:75 | Request: 'Retrieve the content of the top 3 papers...'
+2026-02-08 16:24:50 | INFO | agents.toolsmith:create_tool:81 | Generating tool (attempt 1/3)...
+2026-02-08 16:24:51 | INFO | utils.llm:generate:67 | LLM response in 1138ms
+2026-02-08 16:24:51 | WARNING | agents.toolsmith:create_tool:108 | Gatekeeper rejected: Syntax error: invalid syntax (<unknown>, line 2)
+2026-02-08 16:24:51 | INFO | agents.toolsmith:create_tool:81 | Generating tool (attempt 2/3)...
+2026-02-08 16:24:52 | INFO | utils.llm:generate:67 | LLM response in 1021ms
+2026-02-08 16:24:52 | WARNING | agents.toolsmith:create_tool:108 | Gatekeeper rejected: Syntax error: invalid syntax (<unknown>, line 3)
+2026-02-08 16:24:52 | INFO | agents.toolsmith:create_tool:81 | Generating tool (attempt 3/3)...
+2026-02-08 16:24:53 | INFO | utils.llm:generate:67 | LLM response in 978ms
+2026-02-08 16:24:53 | WARNING | agents.toolsmith:create_tool:108 | Gatekeeper rejected: Syntax error: invalid syntax (<unknown>, line 2)
+2026-02-08 16:24:53 | INFO | agents.orchestrator:forge_missing:190 | Toolsmith: Tool creation failed after 3 attempts: Gatekeeper rejected: Syntax error: invalid syntax (<unknown>,...
+2026-02-08 16:24:53 | INFO | agents.orchestrator:forge_missing:188 | Toolsmith creating for st_2: Retrieve the content of the top 3 papers (Create a NEW tool,...
+2026-02-08 16:24:53 | INFO | agents.toolsmith:create_tool:75 | Request: 'Retrieve the content of the top 3 papers (Create a NEW tool, do not use: SerpSea...'
+2026-02-08 16:24:53 | INFO | agents.toolsmith:create_tool:81 | Generating tool (attempt 1/3)...
+2026-02-08 16:24:54 | INFO | utils.llm:generate:67 | LLM response in 1048ms
+2026-02-08 16:24:54 | WARNING | agents.toolsmith:create_tool:108 | Gatekeeper rejected: Syntax error: invalid syntax (<unknown>, line 2)
+2026-02-08 16:24:54 | INFO | agents.toolsmith:create_tool:81 | Generating tool (attempt 2/3)...
+2026-02-08 16:24:55 | INFO | utils.llm:generate:67 | LLM response in 1071ms
+2026-02-08 16:24:55 | WARNING | agents.toolsmith:create_tool:108 | Gatekeeper rejected: Syntax error: invalid syntax (<unknown>, line 3)
+2026-02-08 16:24:55 | INFO | agents.toolsmith:create_tool:81 | Generating tool (attempt 3/3)...
+2026-02-08 16:24:56 | INFO | utils.llm:generate:67 | LLM response in 984ms
+2026-02-08 16:24:56 | WARNING | agents.toolsmith:create_tool:108 | Gatekeeper rejected: Syntax error: invalid syntax (<unknown>, line 3)
+2026-02-08 16:24:56 | INFO | agents.orchestrator:forge_missing:190 | Toolsmith: Tool creation failed after 3 attempts: Gatekeeper rejected: Syntax error: invalid syntax (<unknown>,...
+2026-02-08 16:24:56 | INFO | agents.orchestrator:_log_plan:407 | ============================================================
+2026-02-08 16:24:56 | INFO | agents.orchestrator:_log_plan:408 | EXECUTION PLAN: 3 steps
+2026-02-08 16:24:56 | INFO | agents.orchestrator:_log_plan:409 | ============================================================
+2026-02-08 16:24:56 | INFO | agents.orchestrator:_log_plan:413 |   Step 1: Search for recent AI research papers...
+2026-02-08 16:24:56 | INFO | agents.orchestrator:_log_plan:414 |     Tool: SerpSearchTool | no deps, uses description
+2026-02-08 16:24:56 | INFO | agents.orchestrator:_log_plan:413 |   Step 2: Retrieve the content of the top 3 papers...
+2026-02-08 16:24:56 | INFO | agents.orchestrator:_log_plan:414 |     Tool: WebScraperTool | depends_on=[1], input_from=step_1
+2026-02-08 16:24:56 | INFO | agents.orchestrator:_log_plan:413 |   Step 3: Summarize the top 3 papers...
+2026-02-08 16:24:56 | INFO | agents.orchestrator:_log_plan:414 |     Tool: (transform) | depends_on=[2], input_from=step_2
+2026-02-08 16:24:56 | INFO | agents.orchestrator:_log_plan:415 | ============================================================
+2026-02-08 16:24:56 | INFO | agents.executor:execute:92 | Executing plan: Search for recent AI research papers and summarize the top 3 (3 steps)
+2026-02-08 16:24:56 | INFO | agents.executor:_execute_tool:169 | Step 1: Search for recent AI research papers → SerpSearchTool
+2026-02-08 16:24:56 | DEBUG | agents.executor:_load_registry:568 | Registry: 3 tools loaded
+2026-02-08 16:24:57 | INFO | utils.llm:generate:67 | LLM response in 163ms
+2026-02-08 16:24:57 | DEBUG | agents.executor:_execute_tool:190 | Step 1 args = {'query': 'AI research papers', 'search_type': 'search', 'num_results': 10, 'location': None, 'language': 'en', 'safe_search': True}
+2026-02-08 16:24:57 | INFO | agents.sandbox:execute_with_args:317 | Executing SerpSearchTool with args: ['query', 'search_type', 'num_results', 'location', 'language', 'safe_search']
+2026-02-08 16:25:03 | INFO | agents.executor:_execute_tool:200 | Step 1 profile: time=5259.2ms, mem=0.210MB, grade=critical (round-trip 6575ms)
+2026-02-08 16:25:03 | INFO | agents.executor:_execute_tool:214 | Step 1: Completed
+2026-02-08 16:25:03 | INFO | agents.executor:_execute_tool:169 | Step 2: Retrieve the content of the top 3 papers → WebScraperTool
+2026-02-08 16:25:03 | DEBUG | agents.executor:_load_registry:568 | Registry: 3 tools loaded
+2026-02-08 16:25:05 | INFO | utils.llm:generate:67 | LLM response in 2015ms
+2026-02-08 16:25:05 | DEBUG | agents.executor:_execute_tool:190 | Step 2 args = {'url': 'https://arxiv.org/list/cs.AI/recent', 'selectors': None, 'extract_type': 'text', 'include_metadata': False, 'max_text_length': 10000}
+2026-02-08 16:25:05 | INFO | agents.sandbox:execute_with_args:317 | Executing WebScraperTool with args: ['url', 'selectors', 'extract_type', 'include_metadata', 'max_text_length']
+2026-02-08 16:25:24 | INFO | agents.executor:_execute_tool:200 | Step 2 profile: time=16904.8ms, mem=2.403MB, grade=critical (round-trip 18334ms)
+2026-02-08 16:25:24 | INFO | agents.executor:_execute_tool:214 | Step 2: Completed
+2026-02-08 16:25:24 | INFO | agents.executor:_execute_transform:134 | Step 3: TRANSFORM — Summarize the top 3 papers
+2026-02-08 16:25:28 | INFO | utils.llm:generate:67 | LLM response in 4586ms
+2026-02-08 16:25:28 | INFO | agents.executor:_execute_transform:163 | Step 3: Transform completed
+2026-02-08 16:25:29 | INFO | utils.llm:generate:67 | LLM response in 824ms
+2026-02-08 16:25:29 | INFO | __main__:run_query:109 | [ab94f35704bb] Finished in 41678ms — phase=done
+2026-02-08 16:32:19 | INFO | agents.sandbox:stop:245 | Container stopped: 5488d49091ef
+2026-02-08 16:32:19 | INFO | __main__:main:188 | Sandbox stopped
